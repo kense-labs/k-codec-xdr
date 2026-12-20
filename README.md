@@ -1,6 +1,6 @@
 # k-codec-xdr
 
-K0273 · 外部数据表示 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0273 · 外部数据表示 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 4506 XDR 外部数据表示解包器，解析大端 32 位整数与 4 字节对齐变长不透明块，强制校验填充字节为零。
 
@@ -11,7 +11,7 @@ RFC 4506 XDR 外部数据表示解包器，解析大端 32 位整数与 4 字节
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_xdr;`：
 
 ```sh
-k add kense-labs/k-codec-xdr --version "^0.1.0"
+k add kense-labs/k-codec-xdr --version "^0.1.1"
 k lock
 k audit
 ```
