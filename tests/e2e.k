@@ -15,5 +15,11 @@ fn main() {
     // Truncated buffer rejected
     let short_buf: u8[6] = [0, 0, 0, 3, 97, 98];
     assert(codec_xdr::unpack_value(short_buf, v) == 1);
+
+    // Too-short header and oversized length rejected
+    let tiny: u8[2] = [0, 1];
+    assert(codec_xdr::unpack_value(tiny, v) == 1);
+    let huge: u8[4] = [0, 2, 0, 0];
+    assert(codec_xdr::unpack_value(huge, v) == 1);
     print("E2E OK");
 }
