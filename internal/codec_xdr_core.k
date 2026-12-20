@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_xdr_core;
 
 import std;
 

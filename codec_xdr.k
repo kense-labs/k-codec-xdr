@@ -1,7 +1,7 @@
 namespace codec_xdr;
 
 import std;
-import .internal.core;
+import .internal.codec_xdr_core;
 
 struct XdrOpaque {
     data_len:    i64 = 0,
@@ -20,11 +20,11 @@ fn unpack_value(buf: const u8[:], out: XdrOpaque&) -> i64 {
     if buf.len < 4 {
         return 1;
     }
-    let dlen = core::read_be_u32(buf, 0);
+    let dlen = codec_xdr_core::read_be_u32(buf, 0);
     if dlen < 0 || dlen > 65536 {
         return 1;
     }
-    let pad_n = core::pad4(dlen);
+    let pad_n = codec_xdr_core::pad4(dlen);
     let total = 4 + dlen + pad_n;
     if total > buf.len {
         return 1;
