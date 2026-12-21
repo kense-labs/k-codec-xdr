@@ -3,8 +3,14 @@
 建议导入名为 `codec_xdr`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-unpack_value(input, options) -> Result
-xdr_diagnostic(error) -> Diagnostic
+unpack_value(buf: const u8[:], out: XdrOpaque&) -> i64
+pack_opaque(data: const u8[:], out: u8[>..]&) -> bool
+pack_u32(val: u32, out: u8[>..]&)
+unpack_u32(buf: const u8[:], offset: i64, out: u32&) -> i64
+pack_u64(val: u64, out: u8[>..]&)
+unpack_u64(buf: const u8[:], offset: i64, out: u64&) -> i64
+pad4_len(n: i64) -> i64
+xdr_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-xdr` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `pack_opaque`, `pack_u32`, `unpack_u32`, `pack_u64`, `unpack_u64`, and `pad4_len`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

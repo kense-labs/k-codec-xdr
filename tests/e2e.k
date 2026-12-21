@@ -21,5 +21,21 @@ fn main() {
     assert(codec_xdr::unpack_value(tiny, v) == 1);
     let huge: u8[4] = [0, 2, 0, 0];
     assert(codec_xdr::unpack_value(huge, v) == 1);
+
+    // New APIs: pad4_len, pack_opaque, pack_u32/unpack_u32, pack_u64/unpack_u64
+    assert(codec_xdr::pad4_len(0) == 0 && codec_xdr::pad4_len(1) == 3 && codec_xdr::pad4_len(4) == 0);
+    var pbuf: u8[>..] = [];
+    let msg: u8[5] = [10, 20, 30, 40, 50];
+    assert(codec_xdr::pack_opaque(msg, pbuf) && pbuf.len == 12);
+    assert(codec_xdr::unpack_value(pbuf[..], v) == 0 && v.data_len == 5 && v.pad_len == 3 && v.total_bytes == 12);
+
+    var nbuf: u8[>..] = [];
+    codec_xdr::pack_u32(0x12345678, nbuf);
+    codec_xdr::pack_u64(0x0102030405060708, nbuf);
+    var u32v: u32 = 0;
+    var u64v: u64 = 0;
+    assert(codec_xdr::unpack_u32(nbuf[..], 0, u32v) == 0 && u32v == 0x12345678);
+    assert(codec_xdr::unpack_u64(nbuf[..], 4, u64v) == 0 && u64v == 0x0102030405060708);
+    assert(codec_xdr::unpack_u64(nbuf[..], 8, u64v) == 1);
     print("E2E OK");
 }

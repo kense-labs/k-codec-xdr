@@ -10,7 +10,7 @@ fn main() {
     for dlen in 1..7 {
         for dirty_pad in 2 {
             for trunc in 2 {
-                let pad_n = if dlen % 4 == 0 { 0 } else { 4 - (dlen % 4) };
+                let pad_n = codec_xdr::pad4_len(dlen);
                 var buf: u8[>..] = [];
                 buf.push(0);
                 buf.push(0);
@@ -35,4 +35,19 @@ fn main() {
             }
         }
     }
+    var pbuf: u8[>..] = [];
+    let msg: u8[5] = [10, 20, 30, 40, 50];
+    let ok = codec_xdr::pack_opaque(msg, pbuf);
+    var v = codec_xdr::XdrOpaque { .. };
+    let rc = codec_xdr::unpack_value(pbuf[..], v);
+    law(idx, true, ok && rc == 0, v.data_len == 5 && v.pad_len == 3 && v.total_bytes == 12);
+    idx += 1;
+    var nbuf: u8[>..] = [];
+    codec_xdr::pack_u32(0x12345678, nbuf);
+    codec_xdr::pack_u64(0x0102030405060708, nbuf);
+    var u32v: u32 = 0;
+    var u64v: u64 = 0;
+    let r1 = codec_xdr::unpack_u32(nbuf[..], 0, u32v);
+    let r2 = codec_xdr::unpack_u64(nbuf[..], 4, u64v);
+    law(idx, true, r1 == 0 && r2 == 0, u32v == 0x12345678 && u64v == 0x0102030405060708);
 }
