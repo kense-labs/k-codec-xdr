@@ -4,5 +4,12 @@
   "mutant": [
     "if buf[4 + dlen + i] != 0 {",
     "if buf[4 + dlen + i] == 255 && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 24,
+    "previousSource": "f3dbeb56eb7a0157a77ef03c68aead6546874a0b",
+    "preservedRowsSha256": "461907af80a2324bcfa9143599b7e2857bb3774df8c0d09b71d4392e0e035fd2"
+  }
 }
