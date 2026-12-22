@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f3dbeb56eb7a0157a77ef03c68aead6546874a0b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a4c92b3d3a5e68bc96ff06e49d7db59a75b23373`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 4506 XDR 外部数据表示解包器，解析大端 32 位整数与 4 字节对齐变长不透明块，强制校验填充字节为零。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 7 个，为假的有 17 个。
+- [独立判据及枚举](model.k) 生成 26 个观察值，期望为真的有 9 个，为假的有 17 个。
 - 输入边界为覆盖不同数据长度 0..5、合法零填充与非零脏填充字节、以及截断缓冲共 32 组样本。
-- 契约文件 SHA-256 为 `e4341c1b4200befbe521380c884940f8271656b62d3c128d334ebdb834166f55`。
+- 契约文件 SHA-256 为 `e74526b2c429737f897325c0fc906752169f0afa8495207418e0c511d0960526`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
-states: 49 generated, 25 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=24 Evaluate=24
+states: 53 generated, 27 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=26 Evaluate=26
 VERDICT: PASS
 ```
 
